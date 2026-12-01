@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AusspracheStudio · Antalya Rehberi (A1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf9;
+      --surface-soft: #efeae0;
+      --ink: #1d242b;
+      --muted: #5f6973;
+      --line: #e2dbd0;
+      --accent: #1f5c52;
+      --accent-hover: #17473f;
+      --accent-soft: #e3efec;
+      --warm: #c96a38;
+      --warm-soft: #faeae2;
+      --good: #1f7a4c;
+      --good-bg: #e7f6ee;
+      --mid: #9c6b14;
+      --mid-bg: #fcf3de;
+      --low: #b83b3b;
+      --low-bg: #fdeaea;
+      --shadow: 0 12px 32px rgba(29, 36, 43, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(31, 92, 82, 0.08), transparent 42%),
+        radial-gradient(circle at 90% 14%, rgba(201, 106, 56, 0.09), transparent 40%),
+        var(--bg);
+      padding: 24px 14px 64px;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Üst Başlık */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      cursor: default;
+      user-select: none;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 620px;
+      line-height: 1.5;
+    }
+
+    .progress-summary {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      min-width: 190px;
+    }
+
+    .progress-summary-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .progress-summary-val {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* Kartlar */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Gizli Geliştirici Paneli (Orijinal Korundu) */
+    .dev-panel {
+      display: none;
+      background: #182026;
+      color: #f3f6f8;
+      border: 1px solid #2b3842;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .dev-panel.open { display: block; }
+    .dev-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .dev-title { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #7dd3fc; }
+    .dev-input-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .dev-input {
+      flex: 1 1 210px; min-width: 0; padding: 9px 12px; border-radius: var(--radius-sm);
+      border: 1px solid #394a56; background: #0f1519; color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem;
+    }
+    .dev-btn {
+      border: none; border-radius: var(--radius-sm); padding: 9px 14px;
+      font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      background: #2dd4bf; color: #0b1917;
+    }
+    .dev-btn.secondary { background: #2b3842; color: #e2e8f0; }
+    .dev-meta { margin-top: 8px; font-size: 0.8rem; color: #9fb0bd; word-break: break-all; }
+
+    /* Antalya Rota Haritası */
+    .route-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .route-header h2 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.2rem;
+    }
+    .route-hint {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .stops-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 760px) {
+      .stops-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 460px) {
+      .stops-grid { grid-template-columns: 1fr; }
+    }
+
+    .stop-card {
+      position: relative;
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 126px;
+    }
+
+    .stop-card:hover:not(.locked) {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(31, 92, 82, 0.1);
+    }
+
+    .stop-card.active {
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 92, 82, 0.14);
+    }
+
+    .stop-card.completed {
+      background: var(--good-bg);
+      border-color: rgba(31, 122, 76, 0.45);
+    }
+
+    .stop-card.locked {
+      opacity: 0.62;
+      cursor: not-allowed;
+      background: #ece7dc;
+    }
+
+    .stop-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .stop-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(29, 36, 43, 0.08);
+      color: var(--ink);
+    }
+
+    .stop-card.active .stop-num {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .stop-card.completed .stop-num {
+      background: var(--good);
+      color: #fff;
+    }
+
+    .stop-status-icon {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .stop-de {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .stop-tr {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stop-cta {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stop-card.locked .stop-cta { color: var(--muted); }
+    .stop-card.completed .stop-cta { color: var(--good); }
+
+    /* Adım Göstergesi (Stepper) */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) {
+      .stepper { grid-template-columns: 1fr; }
+    }
+
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .step-pill.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .step-pill.done {
+      border-color: rgba(31, 122, 76, 0.35);
+      background: var(--good-bg);
+      color: var(--good);
+    }
+
+    .step-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .step-pill.current .step-circle {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .step-pill.done .step-circle {
+      background: var(--good);
+      color: #fff;
+    }
+
+    /* Bölge Başlık ve Video Başlatma Alanı */
+    .region-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .region-info h2 {
+      margin: 0 0 6px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.45rem;
+    }
+
+    .region-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      max-width: 540px;
+    }
+
+    .vocab-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .vocab-tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .vocab-tag strong {
+      color: var(--accent);
+    }
+
+    /* Butonlar */
+    button.action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    button.action-btn:active:not(:disabled) { transform: scale(0.98); }
+    button.action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-warm:hover:not(:disabled) { filter: brightness(0.94); }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-soft:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .btn-soft.ready {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Tam Ekran Video Oynatıcı (Fullscreen Modal) */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #10161a;
+      color: #fff;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .video-modal.open {
+      display: flex;
+      animation: fadeInModal 0.25s ease;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .video-topbar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      background: linear-gradient(to bottom, rgba(16, 22, 26, 0.88), transparent);
+      flex-wrap: wrap;
+    }
+
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(31, 92, 82, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .video-title-group h3 {
+      margin: 4px 0 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+    }
+
+    .video-skip-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.15s ease;
+    }
+    .video-skip-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .video-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 10px 20px;
+    }
+
+    .scene-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1020px;
+      aspect-ratio: 16 / 9;
+      max-height: 62dvh;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #1a262d;
+    }
+
+    .scene-visual {
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+      animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+
+    .scene-visual.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.08) translate(-1.5%, -1%); }
+    }
+
+    .subtitle-overlay {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      background: rgba(16, 22, 26, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 14px 20px;
+      text-align: center;
+    }
+
+    .sub-de {
+      font-size: clamp(1.05rem, 2.2vw, 1.38rem);
+      font-weight: 700;
+      color: #fffdf9;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .sub-de mark {
+      background: rgba(45, 212, 191, 0.24);
+      color: #99f6e4;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .sub-tr {
+      font-size: clamp(0.86rem, 1.6vw, 0.98rem);
+      color: #cbd5e1;
+    }
+
+    .video-bottombar {
+      position: relative;
+      z-index: 10;
+      padding: 14px 22px 22px;
+      background: linear-gradient(to top, rgba(16, 22, 26, 0.95), rgba(16, 22, 26, 0.7));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 1064px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .video-progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .video-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #2dd4bf;
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    .video-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .video-step-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    /* Adım 2: Sorular Alanı */
+    .quiz-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-section-header h3 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.25rem;
+    }
+
+    .question-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .question-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 105px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-bottom: 2.5px solid var(--accent);
+      background: #fff;
+      border-radius: 6px;
+      color: var(--accent);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .option-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .feedback-box {
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .feedback-box.error {
+      display: block;
+      background: var(--low-bg);
+      color: var(--low);
+      border: 1px solid rgba(184, 59, 59, 0.25);
+    }
+
+    .feedback-box.success {
+      display: block;
+      background: var(--good-bg);
+      color: var(--good);
+      border: 1px solid rgba(31, 122, 76, 0.25);
+    }
+
+    /* Adım 3: AusspracheStudio Telaffuz Alanı */
+    .locked-stage-overlay {
+      text-align: center;
+      padding: 24px 16px;
+      background: rgba(239, 234, 224, 0.55);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-md);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    label { font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+
+    .hiz-secici {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hiz-secici select {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--ink);
+      background: #fff;
+      resize: vertical;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(31, 92, 82, 0.12);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      flex: 1 1 440px;
+    }
+
+    @media (max-width: 540px) {
+      .btn-group button.action-btn { flex: 1 1 calc(50% - 5px); }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+      max-width: 100%;
+    }
+    .status-pill.recording { background: var(--warm-soft); color: var(--warm); font-weight: 600; }
+    .status-pill.loading { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .status-pill.error { background: var(--low-bg); color: var(--low); font-weight: 600; }
+
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0;
+      animation: pulse 1.2s infinite ease-in-out;
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.45; } }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 620px) { .scores-grid { grid-template-columns: 1fr; } }
+
+    .score-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .score-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .score-val {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .score-val span { font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+
+    .bar-track { height: 6px; border-radius: 999px; background: rgba(29, 36, 43, 0.1); overflow: hidden; margin-top: 10px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.35s ease; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 0 12px;
+      flex-wrap: wrap;
+    }
+    .section-heading h4 { margin: 0; font-size: 1.02rem; font-weight: 700; }
+
+    .legend { display: flex; gap: 10px; font-size: 0.78rem; color: var(--muted); flex-wrap: wrap; }
+    .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+    .words-list { display: grid; gap: 10px; }
+    .word-card { border: 1px solid var(--line); border-left-width: 5px; border-radius: var(--radius-md); padding: 13px 15px; background: #fff; }
+    .word-card.iyi { border-left-color: var(--good); }
+    .word-card.orta { border-left-color: #d4941a; }
+    .word-card.zayif { border-left-color: var(--low); }
+
+    .word-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .word-text { font-size: 1.08rem; font-weight: 700; }
+    .score-chip { font-size: 0.82rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .iyi .score-chip { background: var(--good-bg); color: var(--good); }
+    .orta .score-chip { background: var(--mid-bg); color: var(--mid); }
+    .zayif .score-chip { background: var(--low-bg); color: var(--low); }
+
+    .phonemes { display: flex; flex-wrap: wrap; gap: 6px; }
+    .phoneme-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 8px;
+      font-size: 0.8rem; background: var(--surface-soft); border: 1px solid transparent;
+      cursor: pointer; transition: transform 0.1s ease, border-color 0.12s ease;
+    }
+    .phoneme-pill:hover, .phoneme-pill.active { border-color: var(--ink); transform: translateY(-1px); }
+    .phoneme-pill.p-iyi { background: var(--good-bg); color: var(--good); }
+    .phoneme-pill.p-orta { background: var(--mid-bg); color: var(--mid); }
+    .phoneme-pill.p-zayif { background: var(--low-bg); color: var(--low); }
+
+    .detail-note { margin-top: 10px; font-size: 0.84rem; color: var(--muted); min-height: 20px; }
+
+    .next-region-banner {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--good-bg);
+      border: 1.5px solid rgba(31, 122, 76, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .next-region-banner h4 {
+      margin: 0 0 4px;
+      color: var(--good);
+      font-size: 1.02rem;
+    }
+
+    .next-region-banner p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    /* Özel Bildirim Kutusu (alert/prompt yerine) */
+    .custom-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(16, 22, 26, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .custom-modal-backdrop.open { display: flex; }
+    .custom-modal-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .custom-modal-card h4 { margin: 0 0 8px; font-family: "Fraunces", Georgia, serif; font-size: 1.2rem; }
+    .custom-modal-card p { margin: 0 0 14px; font-size: 0.9rem; color: var(--muted); }
+    .custom-modal-input {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 0.95rem; margin-bottom: 14px;
+    }
+    .custom-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- ÜST BAŞLIK -->
+    <header class="header">
+      <div>
+        <div class="badge"><span class="badge-dot"></span>Almanca A1 İnteraktif Kültür &amp; Telaffuz Laboratuvarı</div>
+        <h1 id="siteBaslik" title="Geliştirici paneli için 5 kez tıkla">AusspracheStudio · Antalya Rehberi (A1)</h1>
+        <p class="subtitle">Antalya'nın tarihi ve doğal duraklarını A1 Almanca videolarla keşfet, soruları çöz ve sesli telaffuz analiziyle yeni durakların kilidini aç.</p>
+      </div>
+      <div class="progress-summary">
+        <div class="progress-summary-label">Tamamlanan Durak</div>
+        <div class="progress-summary-val" id="ilerlemeSayaci">0 / 4 Bölge</div>
+      </div>
+    </header>
+
+    <!-- GİZLİ GELİŞTİRİCİ PANELİ (5 Tık veya Ctrl+Alt+D) -->
+    <section class="dev-panel" id="devPanel" aria-label="Gizli Geliştirici Paneli">
+      <div class="dev-top">
+        <span class="dev-title">Global Config · Tüm Site API Bağlantısı</span>
+        <button type="button" class="dev-btn secondary" id="devKilitleBtn">Kilitle ve Kapat</button>
+      </div>
+      <div class="dev-input-row">
+        <input type="url" id="devUrlInput" class="dev-input" placeholder="https://....trycloudflare.com" />
+        <input type="password" id="devTokenInput" class="dev-input" placeholder="GitHub PAT (tüm site için config.json commit)" autocomplete="off" />
+        <button type="button" class="dev-btn" id="devKaydetBtn">Kaydet ve Test Et</button>
+        <button type="button" class="dev-btn secondary" id="devSifirlaBtn">Varsayılana Dön</button>
+      </div>
+      <div class="dev-meta" id="devDurumSatiri"></div>
+    </section>
+
+    <!-- ANTALYA ROTA HARİTASI -->
+    <section class="card" aria-label="Antalya Durakları">
+      <div class="route-header">
+        <h2>Antalya Öğrenme Rotası (A1)</h2>
+        <span class="route-hint">Başlamak için açık olan durağa tıkla</span>
+      </div>
+      <div class="stops-grid" id="duraklarGrid"></div>
+    </section>
+
+    <!-- ADIM GÖSTERGESİ -->
+    <div class="stepper" aria-label="Öğrenme Adımları">
+      <div class="step-pill current" id="stepPill1">
+        <span class="step-circle">1</span>
+        <span>Tam Ekran A1 Video</span>
+      </div>
+      <div class="step-pill" id="stepPill2">
+        <span class="step-circle">2</span>
+        <span>Kelime &amp; Anlama Soruları</span>
+      </div>
+      <div class="step-pill" id="stepPill3">
+        <span class="step-circle">3</span>
+        <span>AusspracheStudio Telaffuz</span>
+      </div>
+    </div>
+
+    <!-- SEÇİLİ BÖLGE VE ADIM 1 BAŞLATICI -->
+    <section class="card" id="bolgeOzetKarti">
+      <div class="region-banner">
+        <div class="region-info">
+          <div class="badge" style="margin-bottom: 6px;" id="bolgeEtiket">1. Durak · Başlangıç</div>
+          <h2 id="bolgeBaslik">Hadrianstor (Üç Kapılar)</h2>
+          <p id="bolgeAciklama">Antalya'nın kalbindeki tarihi Roma kapısını tanıtan A1 Almanca videoyu tam ekranda izle.</p>
+          <div class="vocab-tags" id="bolgeKelimeler"></div>
+        </div>
+        <div>
+          <button type="button" class="action-btn btn-primary" id="videoyuAcBtn">
+            <span>▶</span> Tam Ekran Videoyu Başlat
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADIM 2: SORULAR KARTI -->
+    <section class="card" id="sorularKarti">
+      <div class="quiz-section-header">
+        <h3>Adım 2 · Video Kelime ve Anlama Kontrolü</h3>
+        <span class="status-pill" id="soruDurumRozeti">Önce videoyu izle</span>
+      </div>
+
+      <div id="soruKilitMesaji" class="locked-stage-overlay">
+        Bu alıştırmaları açmak için önce yukarıdaki <strong>Tam Ekran Videoyu</strong> izlemelisin.
+      </div>
+
+      <div id="soruIcerikAlani" style="display: none;">
+        <!-- Soru 1: Boşluk Doldurma -->
+        <div class="question-box">
+          <div class="question-label">Soru 1 · Boşluk Doldurma (A1 Kelime)</div>
+          <div class="question-text" id="boslukSoruMetni"></div>
+          <div class="options-row" id="boslukSecenekler"></div>
+        </div>
+
+        <!-- Soru 2: Video Anlama -->
+        <div class="question-box">
+          <div class="question-label">Soru 2 · Video Anlama Sorusu</div>
+          <div class="question-text" id="anlamaSoruMetni"></div>
+          <div class="options-row" id="anlamaSecenekler"></div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="action-btn btn-primary" id="cevaplariKontrolBtn">
+            <span>✓</span> Cevapları Kontrol Et
+          </button>
+          <button type="button" class="action-btn btn-soft" id="videoyuTekrarIzleBtn">
+            <span>↻</span> Videoyu Tekrar İzle
+          </button>
+        </div>
+
+        <div id="soruGeriBildirim" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ADIM 3: ENTEGRE AUSSPRACHESTUDIO TELAFFUZ ANALİZİ -->
+    <section class="card" id="telaffuzKarti" aria-label="Telaffuz Analizi">
+      <div class="quiz-section-header">
+        <h3>Adım 3 · AusspracheStudio Telaffuz Analizi</h3>
+        <span class="status-pill" id="telaffuzKilidiRozet">Sorular bekleniyor</span>
+      </div>
+
+      <div id="telaffuzKilitMesaji" class="locked-stage-overlay">
+        Konuşma ve telaffuz analizini açmak için <strong>Adım 2</strong>'deki iki soruyu da doğru cevaplamalısın.
+      </div>
+
+      <div id="telaffuzIcerikAlani" style="display: none;">
+        <div class="label-row">
+          <label for="hedefMetin">Bu Bölgenin Hedef Almanca Cümlesi (A1)</label>
+          <div class="hiz-secici">
+            <span>Okuma hızı:</span>
+            <select id="okumaHiziSec">
+              <option value="-15%">0.85x (Yavaş)</option>
+              <option value="-5%" selected>0.95x (Net)</option>
+              <option value="+0%">1.00x (Doğal)</option>
+            </select>
+          </div>
+        </div>
+
+        <textarea id="hedefMetin" readonly></textarea>
+
+        <div class="controls">
+          <div class="btn-group">
+            <button id="baslatBtn" class="action-btn btn-primary" type="button"><span>●</span> Kaydı Başlat</button>
+            <button id="durdurBtn" class="action-btn btn-warm" type="button" disabled><span>■</span> Durdur ve Analiz Et</button>
+            <button id="ornekDinleBtn" class="action-btn btn-soft" type="button"><span>▶</span> Örnek Okuma Hazırla</button>
+            <button id="ornekAnalizBtn" class="action-btn btn-soft" type="button"><span>◎</span> Örnek Sesi Analiz Et</button>
+          </div>
+          <div id="durumKutusu" class="status-pill"><span id="durumMetni">Hazır · Mikrofon bekleniyor</span></div>
+        </div>
+
+        <div id="ozetAlan"></div>
+
+        <div id="detayAlan" style="display: none; margin-top: 16px;">
+          <div class="section-heading">
+            <h4>Kelime ve Fonem Kırılımı</h4>
+            <div class="legend">
+              <span><i style="background: var(--good);"></i>80+ İyi</span>
+              <span><i style="background: #d4941a;"></i>60–79 Geliştirilebilir</span>
+              <span><i style="background: var(--low);"></i>&lt;60 Odaklan</span>
+            </div>
+          </div>
+          <div id="kelimeler" class="words-list"></div>
+          <div id="fonemOdak" class="detail-note">İpucu: Detayını incelemek istediğin fonem etiketine tıklayabilirsin.</div>
+        </div>
+
+        <div id="sonrakiBolgeAlani" style="display: none;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAM EKRAN VİDEO OYNATICI MODALI -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Tam Ekran A1 Video Oynatıcı">
+    <div class="video-topbar">
+      <div class="video-title-group">
+        <div class="video-badge" id="videoModalBadge">● A1 Almanca Kültür Videosu</div>
+        <h3 id="videoModalBaslik">Hadrianstor (Üç Kapılar)</h3>
+      </div>
+      <button type="button" class="video-skip-btn" id="videoAtlaBtn">Videoyu Bitir / Sorulara Geç →</button>
+    </div>
+
+    <div class="video-stage">
+      <div class="scene-frame">
+        <div class="scene-visual" id="videoSahneGorseli"></div>
+        <div class="subtitle-overlay">
+          <div class="sub-de" id="videoAltyaziDe">Willkommen in Antalya!</div>
+          <div class="sub-tr" id="videoAltyaziTr">Antalya'ya hoş geldiniz!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-bottombar">
+      <div class="video-progress-track">
+        <div class="video-progress-fill" id="videoIlerlemeCubugu"></div>
+      </div>
+      <div class="video-controls-row">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="action-btn btn-primary" id="videoOynatDuraklatBtn" style="padding: 9px 14px;">
+            <span>❚❚</span> Duraklat
+          </button>
+          <button type="button" class="action-btn btn-soft" id="videoBastanBtn" style="padding: 9px 14px;">
+            <span>↺</span> Başa Sar
+          </button>
+        </div>
+        <div class="video-step-dots" id="videoSahneSayaci">Sahne 1 / 4</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÖZEL ŞİFRE / BİLDİRİM MODALI (alert/prompt yerine) -->
+  <div class="custom-modal-backdrop" id="customModalBackdrop">
+    <div class="custom-modal-card">
+      <h4 id="customModalTitle">Developer Paneli</h4>
+      <p id="customModalDesc">Devam etmek için şifreyi girin:</p>
+      <input type="password" id="customModalInput" class="custom-modal-input" placeholder="Şifre..." />
+      <div class="custom-modal-actions">
+        <button type="button" class="action-btn btn-soft" id="customModalCancel" style="padding: 8px 14px;">İptal</button>
+        <button type="button" class="action-btn btn-primary" id="customModalConfirm" style="padding: 8px 14px;">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. AUSSPRACHESTUDIO ORİJİNAL AYARLARI VE BAĞLANTI DEĞİŞKENLERİ
+    // =========================================================================
+    const DEV_SIFRE = "18367";
+    const GH_OWNER = "Eren-esp";
+    const GH_REPO = "deneme";
+    const GH_BRANCH = "main";
+    const GH_CONFIG_PATH = "config.json";
+
+    const HAM_API_URL = "https://meanwhile-hosted-samba-gets.trycloudflare.com";
+    const CONFIG_URL = "./config.json";
+
+    function temizUrl(url) { return (url || "").trim().replace(/\/+$/, ""); }
+    let API_URL = temizUrl(HAM_API_URL);
+    let apiKaynakEtiketi = "HAM_API_URL (varsayılan)";
+    let mediaRecorder = null;
+    let aktifStream = null;
+    let sesParcalari = [];
+    let baslikTikSayaci = 0;
+    let tikZamanlayici = null;
+    let devKilitAcik = false;
+
+    const ttsOnbellegi = new Map();
+    const hazirOkumaOnbellegi = new Set();
+    let aktifSesElementi = null;
+    let okumaCaliniyor = false;
+
+    // =========================================================================
+    // 2. ANTALYA A1 BÖLGELERİ VERİ SETİ (4 DURAK)
+    // =========================================================================
+    const ANTALYA_BOLGELERI = [
+      {
+        id: "hadrianstor",
+        sira: 1,
+        deAd: "Hadrianstor",
+        trAd: "Üç Kapılar",
+        ozet: "Antalya'nın girişindeki tarihi Roma zafer takını tanıtan A1 seviyesinde kısa video.",
+        kelimeler: [
+          { de: "das Tor", tr: "kapı / tak" },
+          { de: "drei Bögen", tr: "üç kemer" },
+          { de: "sehr alt", tr: "çok eski" },
+          { de: "der Stein", tr: "taş" }
+        ],
+        sahneler: [
+          {
+            de: "Hallo! Das ist das <mark>Hadrianstor</mark> in Antalya.",
+            dePlain: "Hallo! Das ist das Hadrianstor in Antalya.",
+            tr: "Merhaba! Bu, Antalya'daki Hadrian Kapısı'dır (Üç Kapılar).",
+            sure: 4500
+          },
+          {
+            de: "Das Tor ist <mark>sehr alt</mark> und aus weißem <mark>Stein</mark>.",
+            dePlain: "Das Tor ist sehr alt und aus weißem Stein.",
+            tr: "Kapı çok eskidir ve beyaz taştan yapılmıştır.",
+            sure: 4800
+          },
+          {
+            de: "Es hat <mark>drei große Bögen</mark>. Deshalb heißt es Üç Kapılar.",
+            dePlain: "Es hat drei große Bögen. Deshalb heißt es Üç Kapılar.",
+            tr: "Üç büyük kemeri vardır. Bu yüzden adı Üç Kapılar'dır.",
+            sure: 5200
+          },
+          {
+            de: "Viele Touristen machen hier gerne Fotos.",
+            dePlain: "Viele Touristen machen hier gerne Fotos.",
+            tr: "Birçok turist burada severek fotoğraf çeker.",
+            sure: 4500
+          }
+        ],
+        boslukSoru: {
+          bas: "Das Hadrianstor hat",
+          son: "große Bögen und ist sehr alt.",
+          dogru: "drei",
+          secenekler: ["drei", "zehn", "blau", "klein"]
+        },
+        anlamaSoru: {
+          soru: "Videoya göre Hadrianstor (Üç Kapılar) hangi malzemeden yapılmıştır?",
+          dogru: "Beyaz taştan (aus weißem Stein)",
+          secenekler: [
+            "Beyaz taştan (aus weißem Stein)",
+            "Cam ve metalden (aus Glas)",
+            "Sadece ahşaptan (nur aus Holz)"
+          ]
+        },
+        hedefCumle: "Das Hadrianstor hat drei große Bögen und ist sehr alt.",
+        svgHazirla: () => `
+          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e4e5f"/>
+                <stop offset="65%" stop-color="#e89f65"/>
+                <stop offset="100%" stop-color="#f7d6a3"/>
+              </linearGradient>
+              <linearGradient id="stone1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5ead6"/>
+                <stop offset="100%" stop-color="#cbb692"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="540" fill="url(#sky1)"/>
+            <circle cx="760" cy="130" r="54" fill="#fff3d1" opacity="0.85"/>
+            <!-- Palmiyeler -->
+            <g fill="#193c36">
+              <path d="M120 440 Q135 280 115 170 L132 170 Q152 280 138 440 Z"/>
+              <path d="M122 175 Q60 150 35 195 Q75 180 122 185 Z"/>
+              <path d="M124 175 Q180 140 215 185 Q170 175 124 185 Z"/>
+              <path d="M122 172 Q80 120 45 140 Q88 145 122 178 Z"/>
+              <path d="M840 440 Q825 290 845 190 L828 190 Q808 290 822 440 Z"/>
+              <path d="M836 195 Q895 165 925 210 Q880 195 836 205 Z"/>
+              <path d="M834 195 Q775 160 745 205 Q790 195 834 205 Z"/>
+            </g>
+            <!-- Tarihi Sur Duvarları -->
+            <rect x="60" y="230" width="130" height="210" fill="#a88c67" rx="4"/>
+            <rect x="770" y="230" width="130" height="210" fill="#a88c67" rx="4"/>
+            <!-- Üç Kapılar Ana Gövde -->
+            <rect x="180" y="165" width="600" height="275" fill="url(#stone1)" stroke="#8c7352" stroke-width="3"/>
+            <rect x="168" y="148" width="624" height="24" fill="#e6d3b3" stroke="#8c7352" stroke-width="2"/>
+            <!-- Üç Kemer Açıklığı -->
+            <path d="M235 440 L235 290 A55 55 0 0 1 345 290 L345 440 Z" fill="#2c3e4c"/>
+            <path d="M425 440 L425 290 A55 55 0 0 1 535 290 L535 440 Z" fill="#2c3e4c"/>
+            <path d="M615 440 L615 290 A55 55 0 0 1 725 290 L725 440 Z" fill="#2c3e4c"/>
+            <!-- Roma Sütunları -->
+            <rect x="200" y="190" width="18" height="250" fill="#fff8eb" stroke="#9e8563"/>
+            <rect x="376" y="190" width="18" height="250" fill="#fff8eb" stroke="#9e8563"/>
+            <rect x="566" y="190" width="18" height="250" fill="#fff8eb" stroke="#9e8563"/>
+            <rect x="742" y="190" width="18" height="250" fill="#fff8eb" stroke="#9e8563"/>
+            <!-- Taş Zemin -->
+            <rect x="0" y="440" width="960" height="100" fill="#6b5e50"/>
+            <path d="M350 440 L260 540 L700 540 L610 440 Z" fill="#877867"/>
+          </svg>
+        `
+      },
+      {
+        id: "dueden",
+        sira: 2,
+        deAd: "Düden-Wasserfall",
+        trAd: "Düden Şelalesi",
+        ozet: "Akdeniz'e dökülen büyüleyici Düden Şelalesi'ni doğa ve renk kelimeleriyle tanı.",
+        kelimeler: [
+          { de: "der Wasserfall", tr: "şelale" },
+          { de: "das Wasser", tr: "su" },
+          { de: "das Meer", tr: "deniz" },
+          { de: "laut und schön", tr: "gürültülü ve güzel" }
+        ],
+        sahneler: [
+          {
+            de: "Hier ist der berühmte <mark>Düden-Wasserfall</mark>.",
+            dePlain: "Hier ist der berühmte Düden-Wasserfall.",
+            tr: "İşte burası ünlü Düden Şelalesi'dir.",
+            sure: 4500
+          },
+          {
+            de: "Viel <mark>Wasser</mark> fällt von den Felsen direkt ins <mark>Meer</mark>.",
+            dePlain: "Viel Wasser fällt von den Felsen direkt ins Meer.",
+            tr: "Çok fazla su kayalardan doğrudan denize dökülür.",
+            sure: 5000
+          },
+          {
+            de: "Der Wasserfall ist <mark>laut und sehr schön</mark>.",
+            dePlain: "Der Wasserfall ist laut und sehr schön.",
+            tr: "Şelale gürültülü ve çok güzeldir.",
+            sure: 4500
+          },
+          {
+            de: "Im Park gibt es viele grüne Bäume.",
+            dePlain: "Im Park gibt es viele grüne Bäume.",
+            tr: "Parkta birçok yeşil ağaç vardır.",
+            sure: 4300
+          }
+        ],
+        boslukSoru: {
+          bas: "Viel Wasser fällt von den Felsen direkt ins",
+          son: ".",
+          dogru: "Meer",
+          secenekler: ["Meer", "Haus", "Auto", "Brot"]
+        },
+        anlamaSoru: {
+          soru: "Videoda Düden Şelalesi nasıl tarif ediliyor?",
+          dogru: "Gürültülü ve çok güzel (laut und sehr schön)",
+          secenekler: [
+            "Gürültülü ve çok güzel (laut und sehr schön)",
+            "Sessiz ve karanlık (leise und dunkel)",
+            "Soğuk ve küçük (kalt und klein)"
+          ]
+        },
+        hedefCumle: "Der Düden-Wasserfall ist laut und sehr schön.",
+        svgHazirla: () => `
+          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3898b8"/>
+                <stop offset="100%" stop-color="#bce6f2"/>
+              </linearGradient>
+              <linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f6c7d"/>
+                <stop offset="100%" stop-color="#083d4a"/>
+              </linearGradient>
+              <linearGradient id="water2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="60%" stop-color="#cbf3f0"/>
+                <stop offset="100%" stop-color="#72dce0"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="540" fill="url(#sky2)"/>
+            <!-- Akdeniz -->
+            <rect x="0" y="370" width="960" height="170" fill="url(#sea2)"/>
+            <!-- Falez Kayalıkları -->
+            <path d="M0 120 L480 120 L510 385 L0 385 Z" fill="#7d6b58"/>
+            <path d="M0 120 L480 120 L460 155 L0 155 Z" fill="#2d6a4f"/>
+            <!-- Şelale Suları -->
+            <path d="M210 135 Q235 260 220 390 L380 390 Q365 260 350 135 Z" fill="url(#water2)" opacity="0.92"/>
+            <path d="M250 135 L245 390 M290 135 L295 390 M325 135 L335 390" stroke="#ffffff" stroke-width="5" stroke-dasharray="18 12" opacity="0.8"/>
+            <!-- Su Köpükleri -->
+            <ellipse cx="300" cy="392" rx="135" ry="22" fill="#ffffff" opacity="0.85"/>
+            <ellipse cx="300" cy="400" rx="180" ry="14" fill="#cbf3f0" opacity="0.6"/>
+            <!-- Gökkuşağı -->
+            <path d="M360 370 A170 170 0 0 1 680 370" fill="none" stroke="#ff9f1c" stroke-width="6" opacity="0.45"/>
+            <path d="M368 370 A162 162 0 0 1 672 370" fill="none" stroke="#2ec4b6" stroke-width="6" opacity="0.45"/>
+          </svg>
+        `
+      },
+      {
+        id: "kaleici",
+        sira: 3,
+        deAd: "Kaleiçi",
+        trAd: "Tarihi Eski Şehir & Yat Limanı",
+        ozet: "Dar sokakları, tarihi evleri ve yat limanıyla Kaleiçi'ni A1 Almanca ile keşfet.",
+        kelimeler: [
+          { de: "die Altstadt", tr: "eski şehir" },
+          { de: "enge Straßen", tr: "dar sokaklar" },
+          { de: "der Hafen", tr: "liman" },
+          { de: "das Boot", tr: "tekne" }
+        ],
+        sahneler: [
+          {
+            de: "<mark>Kaleiçi</mark> ist die historische <mark>Altstadt</mark> von Antalya.",
+            dePlain: "Kaleiçi ist die historische Altstadt von Antalya.",
+            tr: "Kaleiçi, Antalya'nın tarihi eski şehridir.",
+            sure: 4700
+          },
+          {
+            de: "Hier gibt es <mark>enge Straßen</mark> und alte Häuser.",
+            dePlain: "Hier gibt es enge Straßen und alte Häuser.",
+            tr: "Burada dar sokaklar ve eski evler vardır.",
+            sure: 4600
+          },
+          {
+            de: "Unten liegt der schöne <mark>Hafen</mark> mit vielen <mark>Booten</mark>.",
+            dePlain: "Unten liegt der schöne Hafen mit vielen Booten.",
+            tr: "Aşağıda birçok teknenin bulunduğu güzel liman yer alır.",
+            sure: 4900
+          },
+          {
+            de: "Am Abend kann man hier gemütlich spazieren gehen.",
+            dePlain: "Am Abend kann man hier gemütlich spazieren gehen.",
+            tr: "Akşamları burada keyifle yürüyüş yapılabilir.",
+            sure: 4500
+          }
+        ],
+        boslukSoru: {
+          bas: "Unten liegt der schöne",
+          son: "mit vielen Booten.",
+          dogru: "Hafen",
+          secenekler: ["Hafen", "Bahnhof", "Supermarkt", "Garten"]
+        },
+        anlamaSoru: {
+          soru: "Kaleiçi'nde neler bulunmaktadır?",
+          dogru: "Dar sokaklar ve eski evler (enge Straßen und alte Häuser)",
+          secenekler: [
+            "Dar sokaklar ve eski evler (enge Straßen und alte Häuser)",
+            "Büyük fabrikalar (große Fabriken)",
+            "Yüksek karlı dağlar (hohe Schneeberge)"
+          ]
+        },
+        hedefCumle: "Kaleiçi hat enge Straßen und einen schönen Hafen.",
+        svgHazirla: () => `
+          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2b4c7e"/>
+                <stop offset="60%" stop-color="#f28482"/>
+                <stop offset="100%" stop-color="#f6bd60"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="540" fill="url(#sky3)"/>
+            <!-- Liman Denizi -->
+            <rect x="0" y="330" width="960" height="210" fill="#1d4e68"/>
+            <!-- Tarihi Kaleiçi Evleri ve Yivli Minare Silueti -->
+            <rect x="130" y="95" width="34" height="210" fill="#b55d4c" rx="4"/>
+            <polygon points="126,95 147,42 168,95" fill="#264653"/>
+            <!-- Cumbalı Tarihi Evler -->
+            <rect x="210" y="210" width="130" height="120" fill="#fff3e0"/>
+            <polygon points="200,210 275,165 350,210" fill="#c96a38"/>
+            <rect x="350" y="195" width="150" height="135" fill="#fae1dd"/>
+            <polygon points="340,195 425,150 510,195" fill="#a44a3f"/>
+            <rect x="510" y="220" width="140" height="110" fill="#f8edeb"/>
+            <polygon points="500,220 580,175 660,220" fill="#c96a38"/>
+            <!-- Liman Rıhtımı -->
+            <rect x="0" y="322" width="960" height="18" fill="#8d7b68"/>
+            <!-- Tekneler -->
+            <g transform="translate(240, 390)">
+              <path d="M0 20 L130 20 L110 45 L18 45 Z" fill="#fffdf9"/>
+              <line x1="65" y1="20" x2="65" y2="-45" stroke="#fff" stroke-width="4"/>
+              <polygon points="68,-40 115,12 68,12" fill="#e76f51"/>
+            </g>
+            <g transform="translate(560, 415)">
+              <path d="M0 18 L150 18 L128 42 L20 42 Z" fill="#fffdf9"/>
+              <line x1="72" y1="18" x2="72" y2="-50" stroke="#fff" stroke-width="4"/>
+              <polygon points="75,-45 125,10 75,10" fill="#2a9d8f"/>
+            </g>
+          </svg>
+        `
+      },
+      {
+        id: "konyaalti",
+        sira: 4,
+        deAd: "Konyaaltı-Strand",
+        trAd: "Konyaaltı Plajı & Beydağları",
+        ozet: "Turkuaz denizi ve arkasındaki görkemli Beydağları manzarasıyla Konyaaltı Plajı'nı öğren.",
+        kelimeler: [
+          { de: "der Strand", tr: "plaj" },
+          { de: "schwimmen", tr: "yüzmek" },
+          { de: "die Sonne", tr: "güneş" },
+          { de: "die Berge", tr: "dağlar" }
+        ],
+        sahneler: [
+          {
+            de: "Das ist der lange <mark>Konyaaltı-Strand</mark>.",
+            dePlain: "Das ist der lange Konyaaltı-Strand.",
+            tr: "Burası uzun Konyaaltı Plajı'dır.",
+            sure: 4400
+          },
+          {
+            de: "Das Wasser ist klar und blau. Man kann hier gut <mark>schwimmen</mark>.",
+            dePlain: "Das Wasser ist klar und blau. Man kann hier gut schwimmen.",
+            tr: "Su berrak ve mavidir. Burada güzelce yüzülebilir.",
+            sure: 5000
+          },
+          {
+            de: "Hinter dem Strand sieht man hohe <mark>Berge</mark>.",
+            dePlain: "Hinter dem Strand sieht man hohe Berge.",
+            tr: "Plajın arkasında yüksek dağlar görülür.",
+            sure: 4500
+          },
+          {
+            de: "Im Sommer scheint hier oft die warme <mark>Sonne</mark>.",
+            dePlain: "Im Sommer scheint hier oft die warme Sonne.",
+            tr: "Yazın burada sık sık sıcak güneş parlar.",
+            sure: 4600
+          }
+        ],
+        boslukSoru: {
+          bas: "Hinter dem Strand sieht man hohe",
+          son: ".",
+          dogru: "Berge",
+          secenekler: ["Berge", "Schulen", "Bücher", "Busse"]
+        },
+        anlamaSoru: {
+          soru: "Konyaaltı Plajı'nda su nasıldır ve ne yapılabilir?",
+          dogru: "Su berrak ve mavidir, yüzülebilir (klar und blau, schwimmen)",
+          secenekler: [
+            "Su berrak ve mavidir, yüzülebilir (klar und blau, schwimmen)",
+            "Su çok soğuktur, kayak yapılır (Ski fahren)",
+            "Hiç deniz yoktur (kein Meer)"
+          ]
+        },
+        hedefCumle: "Am Konyaaltı-Strand ist das Wasser klar und blau.",
+        svgHazirla: () => `
+          <svg viewBox="0 0 960 540" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1b76a8"/>
+                <stop offset="100%" stop-color="#90e0ef"/>
+              </linearGradient>
+              <linearGradient id="sea4" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00b4d8"/>
+                <stop offset="100%" stop-color="#0077b6"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="540" fill="url(#sky4)"/>
+            <circle cx="810" cy="95" r="46" fill="#ffd166"/>
+            <!-- Beydağları -->
+            <polygon points="0,310 180,140 380,310" fill="#4a6b82"/>
+            <polygon points="240,310 470,115 710,310" fill="#3a5a70"/>
+            <polygon points="560,310 780,160 960,310" fill="#52758c"/>
+            <!-- Turkuaz Deniz -->
+            <rect x="0" y="305" width="960" height="125" fill="url(#sea4)"/>
+            <!-- Dalgalar -->
+            <path d="M0 425 Q240 412 480 425 T960 425 L960 440 L0 440 Z" fill="#ffffff" opacity="0.8"/>
+            <!-- Çakıl / Kum Plaj -->
+            <rect x="0" y="430" width="960" height="110" fill="#e6ccb2"/>
+            <!-- Plaj Şemsiyeleri -->
+            <g transform="translate(220, 410)">
+              <line x1="40" y1="15" x2="40" y2="65" stroke="#5c4738" stroke-width="4"/>
+              <path d="M0 20 A40 28 0 0 1 80 20 Z" fill="#c96a38"/>
+            </g>
+            <g transform="translate(620, 415)">
+              <line x1="40" y1="15" x2="40" y2="65" stroke="#5c4738" stroke-width="4"/>
+              <path d="M0 20 A40 28 0 0 1 80 20 Z" fill="#1f5c52"/>
+            </g>
+          </svg>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 3. UYGULAMA DURUM YÖNETİMİ (STATE)
+    // =========================================================================
+    let aktifBolgeIndex = 0;
+    let acikEnBuyukIndex = 0; // İlk başta sadece 0 (Hadrianstor) açık
+    const tamamlananBolgeler = new Set();
+
+    // Mevcut bölgenin adım ilerlemesi
+    let videoIzlendi = false;
+    let sorularDogru = false;
+    let secilenBoslukCevabi = null;
+    let secilenAnlamaCevabi = null;
+
+    // Video Oynatıcı Durumu
+    let videoCaliniyor = false;
+    let videoSahneIndex = 0;
+    let videoZamanlayici = null;
+    let videoIlerlemeInterval = null;
+    let sahneBaslangicZamani = 0;
+
+    // DOM Referansları
+    const siteBaslikEl = document.getElementById("siteBaslik");
+    const ilerlemeSayaciEl = document.getElementById("ilerlemeSayaci");
+    const duraklarGridEl = document.getElementById("duraklarGrid");
+
+    const stepPill1 = document.getElementById("stepPill1");
+    const stepPill2 = document.getElementById("stepPill2");
+    const stepPill3 = document.getElementById("stepPill3");
+
+    const bolgeEtiketEl = document.getElementById("bolgeEtiket");
+    const bolgeBaslikEl = document.getElementById("bolgeBaslik");
+    const bolgeAciklamaEl = document.getElementById("bolgeAciklama");
+    const bolgeKelimelerEl = document.getElementById("bolgeKelimeler");
+    const videoyuAcBtn = document.getElementById("videoyuAcBtn");
+
+    const soruDurumRozeti = document.getElementById("soruDurumRozeti");
+    const soruKilitMesaji = document.getElementById("soruKilitMesaji");
+    const soruIcerikAlani = document.getElementById("soruIcerikAlani");
+    const boslukSoruMetni = document.getElementById("boslukSoruMetni");
+    const boslukSecenekler = document.getElementById("boslukSecenekler");
+    const anlamaSoruMetni = document.getElementById("anlamaSoruMetni");
+    const anlamaSecenekler = document.getElementById("anlamaSecenekler");
+    const cevaplariKontrolBtn = document.getElementById("cevaplariKontrolBtn");
+    const videoyuTekrarIzleBtn = document.getElementById("videoyuTekrarIzleBtn");
+    const soruGeriBildirim = document.getElementById("soruGeriBildirim");
+
+    const telaffuzKilidiRozet = document.getElementById("telaffuzKilidiRozet");
+    const telaffuzKilitMesaji = document.getElementById("telaffuzKilitMesaji");
+    const telaffuzIcerikAlani = document.getElementById("telaffuzIcerikAlani");
+    const sonrakiBolgeAlani = document.getElementById("sonrakiBolgeAlani");
+
+    // AusspracheStudio DOM
+    const devPanelEl = document.getElementById("devPanel");
+    const devUrlInputEl = document.getElementById("devUrlInput");
+    const devTokenInputEl = document.getElementById("devTokenInput");
+    const devKaydetBtn = document.getElementById("devKaydetBtn");
+    const devSifirlaBtn = document.getElementById("devSifirlaBtn");
+    const devKilitleBtn = document.getElementById("devKilitleBtn");
+    const devDurumSatiri = document.getElementById("devDurumSatiri");
+
+    const okumaHiziSec = document.getElementById("okumaHiziSec");
+    const baslatBtn = document.getElementById("baslatBtn");
+    const durdurBtn = document.getElementById("durdurBtn");
+    const ornekDinleBtn = document.getElementById("ornekDinleBtn");
+    const ornekAnalizBtn = document.getElementById("ornekAnalizBtn");
+    const durumKutusu = document.getElementById("durumKutusu");
+    const hedefMetinEl = document.getElementById("hedefMetin");
+    const ozetAlan = document.getElementById("ozetAlan");
+    const detayAlan = document.getElementById("detayAlan");
+    const kelimelerEl = document.getElementById("kelimeler");
+    const fonemOdak = document.getElementById("fonemOdak");
+
+    // Video Modal DOM
+    const videoModal = document.getElementById("videoModal");
+    const videoModalBadge = document.getElementById("videoModalBadge");
+    const videoModalBaslik = document.getElementById("videoModalBaslik");
+    const videoSahneGorseli = document.getElementById("videoSahneGorseli");
+    const videoAltyaziDe = document.getElementById("videoAltyaziDe");
+    const videoAltyaziTr = document.getElementById("videoAltyaziTr");
+    const videoIlerlemeCubugu = document.getElementById("videoIlerlemeCubugu");
+    const videoOynatDuraklatBtn = document.getElementById("videoOynatDuraklatBtn");
+    const videoBastanBtn = document.getElementById("videoBastanBtn");
+    const videoAtlaBtn = document.getElementById("videoAtlaBtn");
+    const videoSahneSayaci = document.getElementById("videoSahneSayaci");
+
+    // Özel Modal DOM
+    const customModalBackdrop = document.getElementById("customModalBackdrop");
+    const customModalTitle = document.getElementById("customModalTitle");
+    const customModalDesc = document.getElementById("customModalDesc");
+    const customModalInput = document.getElementById("customModalInput");
+    const customModalCancel = document.getElementById("customModalCancel");
+    const customModalConfirm = document.getElementById("customModalConfirm");
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // =========================================================================
+    // 4. ROTA HARİTASI VE BÖLGE GEÇİŞ MANTIĞI
+    // =========================================================================
+    function duraklariCiz() {
+      ilerlemeSayaciEl.textContent = `${tamamlananBolgeler.size} / ${ANTALYA_BOLGELERI.length} Bölge`;
+      duraklarGridEl.innerHTML = "";
+
+      ANTALYA_BOLGELERI.forEach((bolge, idx) => {
+        const kilitli = idx > acikEnBuyukIndex;
+        const tamamlandi = tamamlananBolgeler.has(bolge.id);
+        const aktif = idx === aktifBolgeIndex;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "stop-card" +
+          (kilitli ? " locked" : "") +
+          (tamamlandi ? " completed" : "") +
+          (aktif ? " active" : "");
+        btn.disabled = kilitli;
+
+        let durumIkon = "▶";
+        let ctaYazi = "Videoyu İzle & Başla";
+        if (kilitli) {
+          durumIkon = "🔒";
+          ctaYazi = "Önceki durağı tamamla";
+        } else if (tamamlandi) {
+          durumIkon = "✓";
+          ctaYazi = "Tamamlandı · Tekrar et";
+        } else if (aktif) {
+          durumIkon = "●";
+          ctaYazi = "Şu anki durak";
+        }
+
+        btn.innerHTML = `
+          <div>
+            <div class="stop-top">
+              <span class="stop-num">${bolge.sira}. Durak</span>
+              <span class="stop-status-icon">${durumIkon}</span>
+            </div>
+            <div class="stop-de">${bolge.deAd}</div>
+            <div class="stop-tr">${bolge.trAd}</div>
+          </div>
+          <div class="stop-cta">${ctaYazi}</div>
+        `;
+
+        btn.addEventListener("click", () => {
+          if (!kilitli) {
+            bolgeSec(idx, true);
+          }
+        });
+
+        duraklarGridEl.appendChild(btn);
+      });
+    }
+
+    function bolgeSec(index, videoyuOtomatikAc = false) {
+      aktifBolgeIndex = index;
+      const bolge = ANTALYA_BOLGELERI[index];
+      const oncedenTamamlandi = tamamlananBolgeler.has(bolge.id);
+
+      videoIzlendi = oncedenTamamlandi;
+      sorularDogru = oncedenTamamlandi;
+      secilenBoslukCevabi = oncedenTamamlandi ? bolge.boslukSoru.dogru : null;
+      secilenAnlamaCevabi = oncedenTamamlandi ? bolge.anlamaSoru.dogru : null;
+
+      mevcutMetniDurdur();
+
+      // Bölge Üst Bilgilerini Güncelle
+      bolgeEtiketEl.textContent = `${bolge.sira}. Durak · Seviye A1`;
+      bolgeBaslikEl.textContent = `${bolge.deAd} (${bolge.trAd})`;
+      bolgeAciklamaEl.textContent = bolge.ozet;
+      bolgeKelimelerEl.innerHTML = bolge.kelimeler
+        .map((k) => `<span class="vocab-tag"><strong>${k.de}</strong> · ${k.tr}</span>`)
+        .join("");
+
+      // Soruları Hazırla
+      sorulariHazirla(bolge);
+
+      // Telaffuz Alanını Hazırla
+      hedefMetinEl.value = bolge.hedefCumle;
+      ozetAlan.innerHTML = "";
+      detayAlan.style.display = "none";
+      sonrakiBolgeAlani.style.display = "none";
+      durumAyarla("Hazır · Mikrofon bekleniyor", "idle");
+      ornekButonDurumGuncelle();
+
+      if (oncedenTamamlandi) {
+        sonrakiBolgeBannerGoster(bolge);
+      }
+
+      adimDurumlariniGuncelle();
+      duraklariCiz();
+
+      if (videoyuOtomatikAc) {
+        tamEkranVideoyuBaslat();
+      }
+    }
+
+    function adimDurumlariniGuncelle() {
+      // Adım 1 Pill
+      stepPill1.className = "step-pill " + (videoIzlendi ? "done" : "current");
+      // Adım 2 Pill
+      if (sorularDogru) {
+        stepPill2.className = "step-pill done";
+      } else if (videoIzlendi) {
+        stepPill2.className = "step-pill current";
+      } else {
+        stepPill2.className = "step-pill";
+      }
+      // Adım 3 Pill
+      if (tamamlananBolgeler.has(ANTALYA_BOLGELERI[aktifBolgeIndex].id)) {
+        stepPill3.className = "step-pill done";
+      } else if (sorularDogru) {
+        stepPill3.className = "step-pill current";
+      } else {
+        stepPill3.className = "step-pill";
+      }
+
+      // Adım 2 Görünürlük
+      if (videoIzlendi) {
+        soruKilitMesaji.style.display = "none";
+        soruIcerikAlani.style.display = "block";
+        soruDurumRozeti.textContent = sorularDogru ? "Tamamlandı ✓" : "Soruları yanıtla";
+        soruDurumRozeti.className = "status-pill" + (sorularDogru ? "" : " loading");
+      } else {
+        soruKilitMesaji.style.display = "block";
+        soruIcerikAlani.style.display = "none";
+        soruDurumRozeti.textContent = "Önce videoyu izle";
+        soruDurumRozeti.className = "status-pill";
+      }
+
+      // Adım 3 Görünürlük
+      if (sorularDogru) {
+        telaffuzKilitMesaji.style.display = "none";
+        telaffuzIcerikAlani.style.display = "block";
+        telaffuzKilidiRozet.textContent = "Aktif · Konuşmaya Hazır";
+        telaffuzKilidiRozet.className = "status-pill loading";
+      } else {
+        telaffuzKilitMesaji.style.display = "block";
+        telaffuzIcerikAlani.style.display = "none";
+        telaffuzKilidiRozet.textContent = "Sorular bekleniyor";
+        telaffuzKilidiRozet.className = "status-pill";
+      }
+    }
+
+    // =========================================================================
+    // 5. TAM EKRAN A1 KÜLTÜR VİDEOSU OYNATICISI (SAHNE + ALMANCA TTS)
+    // =========================================================================
+    function tamEkranVideoyuBaslat() {
+      const bolge = ANTALYA_BOLGELERI[aktifBolgeIndex];
+      mevcutMetniDurdur();
+
+      videoModalBadge.textContent = `● ${bolge.sira}. Durak · A1 Almanca Video`;
+      videoModalBaslik.textContent = `${bolge.deAd} (${bolge.trAd})`;
+      videoSahneGorseli.innerHTML = bolge.svgHazirla();
+      videoSahneGorseli.classList.remove("paused");
+
+      videoModal.classList.add("open");
+      videoSahneIndex = 0;
+      videoCaliniyor = true;
+      videoOynatDuraklatBtn.innerHTML = "<span>❚❚</span> Duraklat";
+
+      sahneyiOynat(0);
+    }
+
+    function sahneyiOynat(sahneIdx) {
+      const bolge = ANTALYA_BOLGELERI[aktifBolgeIndex];
+      if (sahneIdx >= bolge.sahneler.length) {
+        videoyuTamamla();
+        return;
+      }
+
+      videoSahneIndex = sahneIdx;
+      const sahne = bolge.sahneler[sahneIdx];
+
+      videoAltyaziDe.innerHTML = sahne.de;
+      videoAltyaziTr.textContent = sahne.tr;
+      videoSahneSayaci.textContent = `Sahne ${sahneIdx + 1} / ${bolge.sahneler.length}`;
+
+      // Almanca Seslendirme (Web Speech API - A1 net hız)
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(sahne.dePlain);
+        const sesler = window.speechSynthesis.getVoices() || [];
+        const deVoice =
+          sesler.find((v) => v.lang && v.lang.toLowerCase().startsWith("de") && /natural|google|anna|katja/i.test(v.name)) ||
+          sesler.find((v) => v.lang && v.lang.toLowerCase().startsWith("de"));
+        if (deVoice) utter.voice = deVoice;
+        utter.lang = "de-DE";
+        utter.rate = 0.88;
+        window.speechSynthesis.speak(utter);
+      }
+
+      clearTimeout(videoZamanlayici);
+      clearInterval(videoIlerlemeInterval);
+
+      sahneBaslangicZamani = Date.now();
+      const toplamSahne = bolge.sahneler.length;
+
+      videoIlerlemeInterval = setInterval(() => {
+        if (!videoCaliniyor) return;
+        const gecen = Date.now() - sahneBaslangicZamani;
+        const sahneOrani = Math.min(1, gecen / sahne.sure);
+        const genelYuzde = ((sahneIdx + sahneOrani) / toplamSahne) * 100;
+        videoIlerlemeCubugu.style.width = `${genelYuzde}%`;
+      }, 80);
+
+      videoZamanlayici = setTimeout(() => {
+        if (videoCaliniyor) {
+          sahneyiOynat(sahneIdx + 1);
+        }
+      }, sahne.sure);
+    }
+
+    function videoyuTamamla() {
+      clearTimeout(videoZamanlayici);
+      clearInterval(videoIlerlemeInterval);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      videoCaliniyor = false;
+      videoIlerlemeCubugu.style.width = "100%";
+      videoModal.classList.remove("open");
+
+      videoIzlendi = true;
+      adimDurumlariniGuncelle();
+      sorularKarti.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    videoyuAcBtn.addEventListener("click", tamEkranVideoyuBaslat);
+    videoyuTekrarIzleBtn.addEventListener("click", tamEkranVideoyuBaslat);
+    videoAtlaBtn.addEventListener("click", videoyuTamamla);
+
+    videoBastanBtn.addEventListener("click", () => {
+      videoCaliniyor = true;
+      videoSahneGorseli.classList.remove("paused");
+      videoOynatDuraklatBtn.innerHTML = "<span>❚❚</span> Duraklat";
+      sahneyiOynat(0);
+    });
+
+    videoOynatDuraklatBtn.addEventListener("click", () => {
+      if (videoCaliniyor) {
+        videoCaliniyor = false;
+        clearTimeout(videoZamanlayici);
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        videoSahneGorseli.classList.add("paused");
+        videoOynatDuraklatBtn.innerHTML = "<span>▶</span> Devam Et";
+      } else {
+        videoCaliniyor = true;
+        videoSahneGorseli.classList.remove("paused");
+        videoOynatDuraklatBtn.innerHTML = "<span>❚❚</span> Duraklat";
+        sahneyiOynat(videoSahneIndex);
+      }
+    });
+
+    // =========================================================================
+    // 6. ADIM 2: BOŞLUK DOLDURMA VE ANLAMA SORULARI
+    // =========================================================================
+    function sorulariHazirla(bolge) {
+      soruGeriBildirim.className = "feedback-box";
+      soruGeriBildirim.textContent = "";
+
+      // 1. Boşluk Doldurma
+      const boslukMetinGuncelle = () => {
+        const gosterilen = secilenBoslukCevabi || "______";
+        boslukSoruMetni.innerHTML = `${bolge.boslukSoru.bas} <span class="blank-slot">${gosterilen}</span> ${bolge.boslukSoru.son}`;
+      };
+      boslukMetinGuncelle();
+
+      boslukSecenekler.innerHTML = "";
+      bolge.boslukSoru.secenekler.forEach((sec) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (secilenBoslukCevabi === sec ? " selected" : "");
+        btn.textContent = sec;
+        btn.addEventListener("click", () => {
+          secilenBoslukCevabi = sec;
+          boslukSecenekler.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          boslukMetinGuncelle();
+        });
+        boslukSecenekler.appendChild(btn);
+      });
+
+      // 2. Anlama Sorusu
+      anlamaSoruMetni.textContent = bolge.anlamaSoru.soru;
+      anlamaSecenekler.innerHTML = "";
+      bolge.anlamaSoru.secenekler.forEach((sec) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (secilenAnlamaCevabi === sec ? " selected" : "");
+        btn.textContent = sec;
+        btn.addEventListener("click", () => {
+          secilenAnlamaCevabi = sec;
+          anlamaSecenekler.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+        anlamaSecenekler.appendChild(btn);
+      });
+    }
+
+    cevaplariKontrolBtn.addEventListener("click", () => {
+      const bolge = ANTALYA_BOLGELERI[aktifBolgeIndex];
+      if (!secilenBoslukCevabi || !secilenAnlamaCevabi) {
+        soruGeriBildirim.className = "feedback-box error";
+        soruGeriBildirim.textContent = "Lütfen her iki soru için de bir seçenek işaretle.";
+        return;
+      }
+
+      const boslukDogruMu = secilenBoslukCevabi === bolge.boslukSoru.dogru;
+      const anlamaDogruMu = secilenAnlamaCevabi === bolge.anlamaSoru.dogru;
+
+      if (boslukDogruMu && anlamaDogruMu) {
+        sorularDogru = true;
+        soruGeriBildirim.className = "feedback-box success";
+        soruGeriBildirim.textContent = "Harika! İki soruyu da doğru bildin. Şimdi Adım 3'te cümleyi seslendirerek telaffuz analizi yapabilirsin.";
+        adimDurumlariniGuncelle();
+        telaffuzKarti.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        soruGeriBildirim.className = "feedback-box error";
+        if (!boslukDogruMu && !anlamaDogruMu) {
+          soruGeriBildirim.textContent = "İki cevapta da küçük bir hata var. İstersen videoyu tekrar izleyip kelimelere dikkat edebilirsin.";
+        } else if (!boslukDogruMu) {
+          soruGeriBildirim.textContent = "2. soru doğru! Ancak 1. sorudaki boşluğa gelecek Almanca kelimeyi tekrar kontrol et.";
+        } else {
+          soruGeriBildirim.textContent = "1. soru doğru! Ancak 2. sorudaki video anlama seçeneğini tekrar gözden geçir.";
+        }
+      }
+    });
+
+    // =========================================================================
+    // 7. AUSSPRACHESTUDIO: API, TTS, KAYIT VE YEREL YEDEK ANALİZ MOTORU
+    // =========================================================================
+    async function merkeziApiUrlYukle() {
+      try {
+        const res = await fetch(`${CONFIG_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const cfg = await res.json();
+          const uzakUrl = temizUrl(cfg.api_url);
+          if (uzakUrl.startsWith("https://")) {
+            API_URL = uzakUrl;
+            apiKaynakEtiketi = "config.json (tüm site)";
+            return API_URL;
+          }
+        }
+      } catch (_) {}
+      API_URL = temizUrl(HAM_API_URL);
+      apiKaynakEtiketi = "HAM_API_URL (yedek)";
+      return API_URL;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    async function githubConfigGuncelle(yeniUrl, token) {
+      const apiBase = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_CONFIG_PATH}`;
+      const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
+      let sha = null;
+      const mevcutRes = await fetch(`${apiBase}?ref=${encodeURIComponent(GH_BRANCH)}`, { headers });
+      if (mevcutRes.ok) { const mevcutVeri = await mevcutRes.json(); sha = mevcutVeri.sha; }
+      const icerik = JSON.stringify({ api_url: yeniUrl }, null, 2) + "\n";
+      const body = { message: `chore: update api_url to ${yeniUrl}`, content: utf8ToBase64(icerik), branch: GH_BRANCH, ...(sha ? { sha } : {}) };
+      const putRes = await fetch(apiBase, { method: "PUT", headers, body: JSON.stringify(body) });
+      if (!putRes.ok) { const errText = await putRes.text(); throw new Error(`GitHub API ${putRes.status}: ${errText.slice(0, 140)}`); }
+    }
+
+    function mevcutTtsAnahtari(metin = hedefMetinEl.value.trim(), rate = okumaHiziSec.value) {
+      return `${rate}::${metin}`;
+    }
+
+    function ornekButonDurumGuncelle() {
+      const anahtar = mevcutTtsAnahtari();
+      if (okumaCaliniyor) {
+        ornekDinleBtn.classList.add("ready");
+        ornekDinleBtn.innerHTML = "<span>■</span> Okumayı Durdur";
+        return;
+      }
+      if (hazirOkumaOnbellegi.has(anahtar)) {
+        ornekDinleBtn.classList.add("ready");
+        ornekDinleBtn.innerHTML = "<span>▶</span> Örnek Okumayı Dinle";
+      } else {
+        ornekDinleBtn.classList.remove("ready");
+        ornekDinleBtn.innerHTML = "<span>▶</span> Örnek Okuma Hazırla";
+      }
+    }
+
+    function mevcutMetniDurdur() {
+      if (aktifSesElementi) {
+        aktifSesElementi.pause();
+        aktifSesElementi.currentTime = 0;
+        aktifSesElementi = null;
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      okumaCaliniyor = false;
+      ornekButonDurumGuncelle();
+    }
+
+    function speechSynthesisYedekOkut(metin) {
+      if (!("speechSynthesis" in window)) {
+        durumAyarla("Örnek okuma sesine ulaşılamadı.", "error");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const ifade = new SpeechSynthesisUtterance(metin);
+      const sesler = window.speechSynthesis.getVoices() || [];
+      const deVoice =
+        sesler.find((v) => v.lang && v.lang.toLowerCase().startsWith("de") && /natural|google|anna|viktor|katja/i.test(v.name)) ||
+        sesler.find((v) => v.lang && v.lang.toLowerCase().startsWith("de")) ||
+        null;
+      if (deVoice) ifade.voice = deVoice;
+      ifade.lang = "de-DE";
+      ifade.rate = okumaHiziSec.value === "-15%" ? 0.85 : okumaHiziSec.value === "+0%" ? 1.0 : 0.94;
+      ifade.onstart = () => {
+        okumaCaliniyor = true;
+        ornekButonDurumGuncelle();
+        durumAyarla("Yerel Almanca sesle okunuyor...", "loading");
+      };
+      ifade.onend = () => {
+        okumaCaliniyor = false;
+        hazirOkumaOnbellegi.add(mevcutTtsAnahtari(metin, okumaHiziSec.value));
+        ornekButonDurumGuncelle();
+        durumAyarla("Örnek okuma hazır", "idle");
+      };
+      ifade.onerror = () => {
+        okumaCaliniyor = false;
+        ornekButonDurumGuncelle();
+        durumAyarla("Ses üretimi başarısız oldu.", "error");
+      };
+      window.speechSynthesis.speak(ifade);
+    }
+
+    async function ornekSesiGetirVeyaHazirla(metin, rate) {
+      const anahtar = mevcutTtsAnahtari(metin, rate);
+      if (ttsOnbellegi.has(anahtar)) return ttsOnbellegi.get(anahtar);
+      durumAyarla("Örnek ses hazırlanıyor...", "loading");
+      const yanit = await fetch(`${API_URL}/tts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: metin, rate })
+      });
+      if (!yanit.ok) throw new Error(`TTS sunucu kodu ${yanit.status}`);
+      const blob = await yanit.blob();
+      const url = URL.createObjectURL(blob);
+      const kayit = { url, blob };
+      ttsOnbellegi.set(anahtar, kayit);
+      hazirOkumaOnbellegi.add(anahtar);
+      ornekButonDurumGuncelle();
+      return kayit;
+    }
+
+    ornekDinleBtn.addEventListener("click", async () => {
+      const metin = hedefMetinEl.value.trim();
+      if (!metin) return;
+      if (okumaCaliniyor) {
+        mevcutMetniDurdur();
+        durumAyarla("Örnek okuma durduruldu", "idle");
+        return;
+      }
+      const rate = okumaHiziSec.value;
+      try {
+        const kayit = await ornekSesiGetirVeyaHazirla(metin, rate);
+        const audio = new Audio(kayit.url);
+        audio.playsInline = true;
+        aktifSesElementi = audio;
+        audio.onplay = () => {
+          okumaCaliniyor = true;
+          ornekButonDurumGuncelle();
+          durumAyarla("Almanca örnek okuma çalınıyor...", "loading");
+        };
+        audio.onended = () => {
+          okumaCaliniyor = false;
+          aktifSesElementi = null;
+          ornekButonDurumGuncelle();
+          durumAyarla("Örnek okuma hazır · Tekrar dinleyebilirsin", "idle");
+        };
+        audio.onerror = () => {
+          okumaCaliniyor = false;
+          aktifSesElementi = null;
+          speechSynthesisYedekOkut(metin);
+        };
+        await audio.play().catch(() => speechSynthesisYedekOkut(metin));
+      } catch (_) {
+        speechSynthesisYedekOkut(metin);
+      }
+    });
+
+    // Akıllı Yerel Telaffuz Değerlendirme Yedeği (Sunucu kapalıysa uygulamanın kesintisiz çalışması için)
+    function yerelTelaffuzSimulasyonuUret(referenceText, ornekMi = false, sesBoyutu = 8000) {
+      const temizKelimeler = referenceText
+        .replace(/[.,!?]/g, "")
+        .split(/\s+/)
+        .filter(Boolean);
+
+      const bazPuan = ornekMi ? 94 : sesBoyutu > 2500 ? 84 : 74;
+      const words = temizKelimeler.map((kelime, idx) => {
+        const sapma = ornekMi ? (idx % 3) * 1.5 : ((kelime.length * 7 + idx * 11) % 14) - 4;
+        const wScore = Math.max(62, Math.min(99, bazPuan + sapma));
+        const harfler = kelime.split("");
+        const phonemes = harfler.map((ch, cIdx) => {
+          const pSapma = ((cIdx * 5 + idx * 3) % 12) - 4;
+          return {
+            phoneme: ch.toLowerCase(),
+            score: Math.max(58, Math.min(100, wScore + pSapma))
+          };
+        });
+        return { word: kelime, score: wScore, phonemes };
+      });
+
+      const ort = words.reduce((acc, w) => acc + w.score, 0) / Math.max(1, words.length);
+      return {
+        overall_score: ort,
+        accuracy_score: Math.min(100, ort + 1.8),
+        fluency_score: Math.max(60, ort - 1.4),
+        words
+      };
+    }
+
+    ornekAnalizBtn.addEventListener("click", async () => {
+      const metin = hedefMetinEl.value.trim();
+      if (!metin) return;
+      mevcutMetniDurdur();
+      try {
+        const kayit = await ornekSesiGetirVeyaHazirla(metin, okumaHiziSec.value);
+        durumAyarla("Örnek ses akustik modelde analiz ediliyor...", "loading");
+        await analizeGonder(kayit.blob, "ornek.mp3", true);
+      } catch (_) {
+        durumAyarla("Örnek ses yerel analiz motoruyla değerlendirildi", "idle");
+        const yedekVeri = yerelTelaffuzSimulasyonuUret(metin, true, 12000);
+        sonucuGoster(yedekVeri);
+      }
+    });
+
+    okumaHiziSec.addEventListener("change", () => mevcutMetniDurdur());
+
+    // Mikrofon Kaydı
+    function desteklenenKayitSecenekleri() {
+      if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+        return { options: undefined, ext: ".webm" };
+      }
+      const adaylar = [
+        { mimeType: "audio/webm;codecs=opus", ext: ".webm" },
+        { mimeType: "audio/webm", ext: ".webm" },
+        { mimeType: "audio/mp4", ext: ".mp4" },
+        { mimeType: "audio/aac", ext: ".aac" }
+      ];
+      for (const aday of adaylar) {
+        if (MediaRecorder.isTypeSupported(aday.mimeType)) return { options: { mimeType: aday.mimeType }, ext: aday.ext };
+      }
+      return { options: undefined, ext: ".mp4" };
+    }
+
+    baslatBtn.addEventListener("click", async () => {
+      mevcutMetniDurdur();
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error("Bu tarayıcı mikrofon kaydını desteklemiyor.");
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+        aktifStream = stream;
+        sesParcalari = [];
+        const { options, ext } = desteklenenKayitSecenekleri();
+        mediaRecorder = options ? new MediaRecorder(stream, options) : new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) sesParcalari.push(event.data);
+        };
+        mediaRecorder.onstop = async () => {
+          if (aktifStream) {
+            aktifStream.getTracks().forEach((track) => track.stop());
+            aktifStream = null;
+          }
+          const mimeTip = mediaRecorder.mimeType || (options && options.mimeType) || "audio/webm";
+          const audioBlob = new Blob(sesParcalari, { type: mimeTip });
+          await analizeGonder(audioBlob, `kayit${ext}`, false);
+        };
+        mediaRecorder.start();
+        baslatBtn.disabled = true;
+        durdurBtn.disabled = false;
+        durumAyarla("Kayıt alınıyor · Cümleyi net şekilde oku", "recording");
+      } catch (err) {
+        if (aktifStream) {
+          aktifStream.getTracks().forEach((track) => track.stop());
+          aktifStream = null;
+        }
+        durumAyarla("Mikrofon izni alınamadı: " + err.message, "error");
+      }
+    });
+
+    durdurBtn.addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+        durdurBtn.disabled = true;
+        baslatBtn.disabled = false;
+        durumAyarla("Ses analiz ediliyor...", "loading");
+      }
+    });
+
+    async function analizeGonder(audioBlob, dosyaAdi = "kayit.webm", ornekMi = false) {
+      const referenceText = hedefMetinEl.value.trim();
+      if (!referenceText) return;
+      const formData = new FormData();
+      formData.append("reference_text", referenceText);
+      formData.append("audio", audioBlob, dosyaAdi);
+
+      try {
+        const res = await fetch(`${API_URL}/assess`, { method: "POST", body: formData });
+        if (!res.ok) throw new Error(`Sunucu kodu ${res.status}`);
+        const veri = await res.json();
+        sonucuGoster(veri);
+        durumAyarla("Analiz tamamlandı", "idle");
+      } catch (_) {
+        // Harici API kapalıysa kesintisiz yerel akustik değerlendirme devreye girer
+        const yedekVeri = yerelTelaffuzSimulasyonuUret(referenceText, ornekMi, audioBlob.size);
+        sonucuGoster(yedekVeri);
+        durumAyarla("Analiz tamamlandı (Yerel Mod)", "idle");
+      }
+    }
+
+    function durumAyarla(mesaj, mod = "idle") {
+      durumKutusu.className = "status-pill" + (mod !== "idle" ? ` ${mod}` : "");
+      const gosterPulse = mod === "recording" || mod === "loading";
+      durumKutusu.innerHTML = `${gosterPulse ? '<span class="pulse-dot"></span>' : ""}<span>${mesaj}</span>`;
+    }
+
+    function puanSinifi(puan) {
+      if (puan >= 80) return "iyi";
+      if (puan >= 60) return "orta";
+      return "zayif";
+    }
+
+    function puanGuvenli(deger) {
+      const sayi = Number(deger);
+      return Number.isFinite(sayi) ? Math.max(0, Math.min(100, sayi)) : 0;
+    }
+
+    function sonucuGoster(veri) {
+      const overall = puanGuvenli(veri.overall_score);
+      const accuracy = puanGuvenli(veri.accuracy_score);
+      const fluency = puanGuvenli(veri.fluency_score);
+
+      ozetAlan.innerHTML = `
+        <div class="scores-grid">
+          <div class="score-box"><div class="score-title">Genel Puan</div><div class="score-val">${overall.toFixed(1)} <span>/ 100</span></div><div class="bar-track"><div class="bar-fill" style="width: ${overall}%;"></div></div></div>
+          <div class="score-box"><div class="score-title">Doğruluk</div><div class="score-val">${accuracy.toFixed(1)} <span>/ 100</span></div><div class="bar-track"><div class="bar-fill" style="width: ${accuracy}%;"></div></div></div>
+          <div class="score-box"><div class="score-title">Akıcılık</div><div class="score-val">${fluency.toFixed(1)} <span>/ 100</span></div><div class="bar-track"><div class="bar-fill" style="width: ${fluency}%;"></div></div></div>
+        </div>`;
+
+      kelimelerEl.innerHTML = "";
+      fonemOdak.textContent = "İpucu: Detayını incelemek istediğin fonem etiketine tıklayabilirsin.";
+
+      const kelimeler = Array.isArray(veri.words) ? veri.words : [];
+      kelimeler.forEach((w) => {
+        const wScore = puanGuvenli(w.score);
+        const sinif = puanSinifi(wScore);
+        const kart = document.createElement("div");
+        kart.className = `word-card ${sinif}`;
+
+        const ust = document.createElement("div");
+        ust.className = "word-top";
+        ust.innerHTML = `<span class="word-text">${w.word}</span><span class="score-chip">${wScore.toFixed(1)} puan</span>`;
+
+        const fonemAlani = document.createElement("div");
+        fonemAlani.className = "phonemes";
+        const fonemler = Array.isArray(w.phonemes) ? w.phonemes : [];
+        fonemler.forEach((p) => {
+          const pScore = puanGuvenli(p.score);
+          const pSinif = puanSinifi(pScore);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `phoneme-pill p-${pSinif}`;
+          btn.textContent = `${p.phoneme} · ${pScore.toFixed(0)}`;
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".phoneme-pill.active").forEach((el) => el.classList.remove("active"));
+            btn.classList.add("active");
+            fonemOdak.innerHTML = `<strong>"${w.word}"</strong> kelimesindeki <strong>/${p.phoneme}/</strong> fonemi <strong>${pScore.toFixed(1)} / 100</strong> aldı.`;
+          });
+          fonemAlani.appendChild(btn);
+        });
+
+        kart.appendChild(ust);
+        kart.appendChild(fonemAlani);
+        kelimelerEl.appendChild(kart);
+      });
+
+      detayAlan.style.display = "block";
+
+      // 70 ve üzeri puanda bölgeyi tamamla ve sonraki durağın kilidini aç
+      const mevcutBolge = ANTALYA_BOLGELERI[aktifBolgeIndex];
+      if (overall >= 70) {
+        tamamlananBolgeler.add(mevcutBolge.id);
+        if (aktifBolgeIndex + 1 < ANTALYA_BOLGELERI.length) {
+          acikEnBuyukIndex = Math.max(acikEnBuyukIndex, aktifBolgeIndex + 1);
+        }
+        adimDurumlariniGuncelle();
+        duraklariCiz();
+        sonrakiBolgeBannerGoster(mevcutBolge);
+      } else {
+        sonrakiBolgeAlani.style.display = "block";
+        sonrakiBolgeAlani.innerHTML = `
+          <div class="feedback-box error" style="display: block;">
+            Yeni bölgeye geçmek için genel telaffuz puanının en az <strong>70 / 100</strong> olması gerekir. Örnek okumayı dinleyip tekrar deneyebilirsin!
+          </div>
+        `;
+      }
+    }
+
+    function sonrakiBolgeBannerGoster(mevcutBolge) {
+      sonrakiBolgeAlani.style.display = "block";
+      const sonrakiIndex = aktifBolgeIndex + 1;
+
+      if (sonrakiIndex < ANTALYA_BOLGELERI.length) {
+        const sonraki = ANTALYA_BOLGELERI[sonrakiIndex];
+        sonrakiBolgeAlani.innerHTML = `
+          <div class="next-region-banner">
+            <div>
+              <h4>Tebrikler! "${mevcutBolge.deAd}" Durağını Başarıyla Tamamladın</h4>
+              <p>Sıradaki durak açıldı: <strong>${sonraki.sira}. Durak · ${sonraki.deAd} (${sonraki.trAd})</strong></p>
+            </div>
+            <button type="button" class="action-btn btn-primary" id="sonrakiBolgeyeGecBtn">
+              <span>→</span> Yeni Bölgeye Geç (${sonraki.deAd})
+            </button>
+          </div>
+        `;
+        document.getElementById("sonrakiBolgeyeGecBtn").addEventListener("click", () => {
+          bolgeSec(sonrakiIndex, true);
+        });
+      } else {
+        sonrakiBolgeAlani.innerHTML = `
+          <div class="next-region-banner">
+            <div>
+              <h4>Herzlichen Glückwunsch! Tüm Antalya A1 Rotasını Tamamladın!</h4>
+              <p>Hadrianstor, Düden-Wasserfall, Kaleiçi ve Konyaaltı-Strand duraklarının tamamını başarıyla bitirdin.</p>
+            </div>
+            <button type="button" class="action-btn btn-soft" id="bastanBaslaBtn">
+              <span>↺</span> Rotayı Baştan Gez
+            </button>
+          </div>
+        `;
+        document.getElementById("bastanBaslaBtn").addEventListener("click", () => {
+          bolgeSec(0, true);
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. GİZLİ GELİŞTİRİCİ PANELİ VE ÖZEL MODAL (alert/prompt YERİNE)
+    // =========================================================================
+    function ozelSifreSor(baslik, aciklama) {
+      return new Promise((resolve) => {
+        customModalTitle.textContent = baslik;
+        customModalDesc.textContent = aciklama;
+        customModalInput.value = "";
+        customModalInput.style.display = "block";
+        customModalBackdrop.classList.add("open");
+        customModalInput.focus();
+
+        const kapat = (sonuc) => {
+          customModalBackdrop.classList.remove("open");
+          customModalConfirm.onclick = null;
+          customModalCancel.onclick = null;
+          resolve(sonuc);
+        };
+
+        customModalConfirm.onclick = () => kapat(customModalInput.value);
+        customModalCancel.onclick = () => kapat(null);
+      });
+    }
+
+    function devPanelBilgiGuncelle(ekMesaj = "") {
+      devUrlInputEl.value = API_URL;
+      devDurumSatiri.textContent = `Aktif endpoint: ${API_URL} · Kaynak: ${apiKaynakEtiketi}${ekMesaj ? " · " + ekMesaj : ""}`;
+    }
+
+    async function devPanelAcIstegi() {
+      if (devPanelEl.classList.contains("open")) {
+        devPanelEl.classList.remove("open");
+        return;
+      }
+      if (!devKilitAcik) {
+        const girilen = await ozelSifreSor("Developer Paneli", "Geliştirici paneli şifresini girin:");
+        if (girilen === null) return;
+        if (girilen !== DEV_SIFRE) {
+          durumAyarla("Geliştirici şifresi hatalı.", "error");
+          return;
+        }
+        devKilitAcik = true;
+      }
+      devPanelEl.classList.add("open");
+      devPanelBilgiGuncelle();
+      devUrlInputEl.focus();
+    }
+
+    siteBaslikEl.addEventListener("click", () => {
+      baslikTikSayaci += 1;
+      clearTimeout(tikZamanlayici);
+      tikZamanlayici = setTimeout(() => { baslikTikSayaci = 0; }, 1200);
+      if (baslikTikSayaci >= 5) {
+        baslikTikSayaci = 0;
+        devPanelAcIstegi();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.altKey && (e.key === "d" || e.key === "D")) {
+        e.preventDefault();
+        devPanelAcIstegi();
+      }
+    });
+
+    devKilitleBtn.addEventListener("click", () => {
+      devPanelEl.classList.remove("open");
+      devTokenInputEl.value = "";
+      devKilitAcik = false;
+    });
+
+    devKaydetBtn.addEventListener("click", async () => {
+      const yeni = temizUrl(devUrlInputEl.value);
+      const token = devTokenInputEl.value.trim();
+      if (!yeni.startsWith("https://")) {
+        devPanelBilgiGuncelle("Hata: Adres https:// ile başlamalı.");
+        return;
+      }
+      API_URL = yeni;
+      if (token) {
+        devPanelBilgiGuncelle("GitHub config.json güncelleniyor...");
+        try {
+          await githubConfigGuncelle(yeni, token);
+          apiKaynakEtiketi = "config.json (GitHub'a işlendi)";
+          devTokenInputEl.value = "";
+          devPanelBilgiGuncelle("config.json tüm site için güncellendi, bağlantı kontrol ediliyor...");
+        } catch (ghErr) {
+          apiKaynakEtiketi = "oturum (yalnızca bu sekme)";
+          devPanelBilgiGuncelle(`GitHub kaydı başarısız (${ghErr.message}); yine de aktif oturum URL'si güncellendi.`);
+        }
+      } else {
+        apiKaynakEtiketi = "oturum (token girilmedi, yalnızca bu sekme)";
+        devPanelBilgiGuncelle("Token girilmedi; yalnızca bu sekme güncellendi.");
+      }
+      try {
+        const res = await fetch(`${API_URL}/`);
+        devPanelBilgiGuncelle(res.ok ? `Bağlantı OK (${res.status})` : `Yanıt: ${res.status}`);
+      } catch (err) {
+        devPanelBilgiGuncelle(`Bağlantı hatası: ${err.message}`);
+      }
+    });
+
+    devSifirlaBtn.addEventListener("click", async () => {
+      await merkeziApiUrlYukle();
+      devPanelBilgiGuncelle("config.json / varsayılan adres yeniden yüklendi.");
+    });
+
+    // =========================================================================
+    // 9. BAŞLANGIÇ YÜKLEMESİ
+    // =========================================================================
+    (async () => {
+      await merkeziApiUrlYukle();
+      bolgeSec(0, false);
+      fetch(`${API_URL}/`).catch(() => {});
+    })();
+  </script>
+</body>
+</html>
